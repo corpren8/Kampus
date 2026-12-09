@@ -52,12 +52,38 @@ footer{max-width:900px;margin:2rem auto;padding:1rem 1.5rem;color:var(--muted);f
   <h1>Events</h1>
   <p class="lead">Upcoming Zags games. Times are Pacific. Confirm at gozags.com</p>
   <div class="cards">
-    <article class="card"><span class="tag home">Home · Men's basketball</span><h3>Men's Basketball vs. Eastern Oregon</h3><p>Wed, Dec 2 · 7:00 PM · McCarthey Athletic Center</p></article>
-    <article class="card"><span class="tag home">Home · Women's basketball</span><h3>Women's Basketball vs. Yale</h3><p>Fri, Dec 4 · 6:00 PM · McCarthey Athletic Center</p></article>
-    <article class="card"><span class="tag">Away · Men's basketball</span><h3>Men's Basketball at UCLA</h3><p>Sat, Dec 5 · 8:30 PM · Los Angeles, CA</p></article>
-    <article class="card"><span class="tag">Away · Women's basketball</span><h3>Women's Basketball at Arizona State</h3><p>Sun, Dec 6 · 1:00 PM · Tempe, AZ</p></article>
+    <article class="card" data-date="2026-12-09"><span class="tag home">Home · Men's basketball</span><h3>Men's Basketball vs. Incarnate Word</h3><p>Wed, Dec 9 · 6:00 PM · McCarthey Athletic Center</p></article>
+    <article class="card" data-date="2026-12-10"><span class="tag home">Home · Women's basketball</span><h3>Women's Basketball vs. LMU</h3><p>Thu, Dec 10 · 6:00 PM · McCarthey Athletic Center</p></article>
+    <article class="card" data-date="2026-12-12"><span class="tag">Away · Men's basketball</span><h3>Men's Basketball at Creighton</h3><p>Sat, Dec 12 · 7:00 PM · Omaha, NE</p></article>
+    <article class="card" data-date="2026-12-19"><span class="tag">Neutral · Women's basketball</span><h3>Women's Basketball vs. Michigan State</h3><p>Sat, Dec 19 · 11:00 AM · Acrisure Arena</p></article>
+    <article class="card" data-date="2026-12-19"><span class="tag">Neutral · Men's basketball</span><h3>Men's Basketball vs. Michigan State</h3><p>Sat, Dec 19 · 2:00 PM · Acrisure Arena</p></article>
+    <article class="card" data-date="2026-12-30"><span class="tag home">Home · Women's basketball</span><h3>Women's Basketball vs. South Dakota State</h3><p>Wed, Dec 30 · 6:00 PM · McCarthey Athletic Center</p></article>
+    <article class="card" data-date="2026-12-31"><span class="tag home">Home · Men's basketball</span><h3>Men's Basketball vs. Cornell</h3><p>Thu, Dec 31 · 5:00 PM · McCarthey Athletic Center</p></article>
+    <article class="card" data-date="2027-01-02"><span class="tag home">Home · Women's basketball</span><h3>Women's Basketball vs. St. Thomas</h3><p>Sat, Jan 2 · 2:00 PM · McCarthey Athletic Center</p></article>
   </div>
+  <p class="lead" id="no-games" hidden>No upcoming games right now. Check gozags.com.</p>
 </main>
 <footer>Built by Cordelia Prendergast · BMIS 235 · Concept demo, not affiliated with or endorsed by Gonzaga University. Listings and crowd levels are sample data.</footer>
+<script>
+/* Hide games dated before today (in the visitor's own time zone).
+   If every game is hidden, show the "no upcoming games" message. */
+(function () {
+  const d = new Date();
+  const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const cards = document.querySelectorAll('.card[data-date]');
+  let shown = 0;
+  cards.forEach(function (card) {
+    if (card.dataset.date < today) {
+      card.hidden = true;
+      card.style.display = 'none';
+    } else {
+      shown++;
+    }
+  });
+  if (shown === 0) {
+    document.getElementById('no-games').hidden = false;
+  }
+})();
+</script>
 </body>
 </html>
