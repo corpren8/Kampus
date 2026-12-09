@@ -1,12 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kampus</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Cordelia Prendergast">
+<title>Home · Kampus</title>
+<style>
+:root{--bg:#0b1020;--panel:#141b33;--line:#243056;--text:#f1f4ff;--muted:#9aa6cc;--red:#c8264b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:1rem;color:inherit;text-decoration:none}
+.logo{display:inline-grid;place-items:center;width:2rem;height:2rem;background:var(--red);border-radius:8px;font-weight:800;color:#fff}
+.menu{display:flex;flex-wrap:wrap;gap:.4rem;margin-left:auto}
+.menu a{color:var(--muted);text-decoration:none;padding:.4rem .8rem;border-radius:999px}
+.menu a.on,.menu a:hover,.menu a:focus-visible{color:var(--text);background:var(--panel)}
+main{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+.kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:.3rem 0 1rem}
+.red{color:var(--red)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:36rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:1.5rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;color:inherit;text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--red)}
+.card h3{margin:.3rem 0}
+.card p{margin:.2rem 0;color:var(--muted)}
+footer{max-width:900px;margin:2rem auto;padding:1rem 1.5rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media (max-width:600px){
+  header{padding:.8rem 1rem}
+  .menu{margin-left:0;width:100%}
+  .menu a{padding:.35rem .7rem}
+  main{padding:1.5rem 1rem}
+  .lead{font-size:1rem}
+  .cards{grid-template-columns:1fr}
+  footer{padding:1rem}
+}
+</style>
 </head>
 <body>
-  <h1>Kampus</h1>
-  <p>Everything for campus life.</p>
+<header>
+  <a class="brand" href="index.html" aria-label="Kampus home"><span class="logo">K</span><strong>KAMPUS</strong></a>
+  <nav class="menu" aria-label="Main">
+    <a href="index.html" class="on" aria-current="page">Home</a>
+    <a href="subleases.html">Subleases</a>
+    <a href="events.html">Events</a>
+    <a href="gym.html">Gym</a>
+  </nav>
+</header>
+<main>
+  <p class="kicker">Gonzaga student concept</p>
+  <h1>Subleases, events, and the <span class="red">gym</span>.</h1>
+  <p class="lead">Kampus starts with the three things Zags told us they check most. One place, verified students only, nothing else in the way.</p>
+  <div class="cards">
+    <a class="card" href="subleases.html"><h3>Subleases</h3><p>Rooms posted by the student living there.</p></a>
+    <a class="card" href="events.html"><h3>Events</h3><p>Campus events and every Zags game.</p></a>
+    <a class="card" href="gym.html"><h3>The Gym</h3><p>How packed the RFC is, hour by hour.</p></a>
+  </div>
+</main>
+<footer>Built by Cordelia Prendergast · BMIS 235 · Concept demo, not affiliated with or endorsed by Gonzaga University. Listings and crowd levels are sample data.</footer>
 </body>
 </html>
