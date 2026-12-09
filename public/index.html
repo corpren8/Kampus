@@ -8,7 +8,7 @@
 <title>Kampus · For students. By students.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 /* Colors sampled from kampus-logo.png: background, navy ink, coral dot */
 :root{--bg:#dceaff;--ink:#142434;--ink-soft:#3d4f63;--coral:#fe6254;--rule:rgba(20,36,52,.16);
@@ -44,23 +44,25 @@ main{max-width:1080px;margin:0 auto;padding:0 1.25rem}
 .poster > span{display:block}
 .poster .k{color:var(--coral)}
 .slogan h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1.15;margin:0 0 .6rem}
+.slogan h2 em{font-style:italic;color:inherit}
 .slogan p{margin:0;color:var(--ink-soft);max-width:28rem;font-size:1.05rem}
 
 /* Where to go: text-led links */
 .where{padding:3.5rem 0 3rem;border-top:1px solid var(--rule)}
 .where h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,9vw,3.8rem);line-height:1.05;margin:0 0 1rem}
-.spots{list-style:none;margin:0;padding:0}
-.spot{padding:1.1rem 0;border-bottom:1px dashed var(--rule)}
-.spot:last-child{border-bottom:0}
-.spot a{text-decoration:none;display:inline-flex;align-items:baseline;gap:.5rem;font-family:var(--serif);font-weight:700;
-  font-size:clamp(2rem,9vw,3.2rem);line-height:1.05;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;
-  transition:background-size .25s ease}
-.spot a:hover,.spot a:focus-visible{background-size:100% 2px;outline:none}
-.spot a:focus-visible{box-shadow:0 0 0 3px rgba(254,98,84,.35);border-radius:4px}
-.spot a .arrow{font-family:system-ui,sans-serif;font-size:.5em;color:var(--coral);transition:transform .25s ease}
-.spot a:hover .arrow,.spot a:focus-visible .arrow{transform:translateX(4px)}
-.spot p{margin:.35rem 0 0;color:var(--ink-soft);max-width:30rem}
-.spot .aside{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0 0 .2rem}
+.spots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:1rem}
+.spot{display:flex}
+.box{position:relative;display:flex;flex-direction:column;width:100%;padding:1.4rem 1.25rem 1.25rem;
+  background:#f4f8ff;border:1px solid var(--ink);border-top:4px solid var(--coral);border-radius:14px;
+  color:inherit;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.box:hover,.box:focus-visible{transform:translateY(-4px);box-shadow:0 12px 22px -14px rgba(20,36,52,.5)}
+.box:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.box-title{display:flex;align-items:baseline;gap:.45rem;font-family:var(--serif);font-weight:700;font-style:normal;
+  font-size:clamp(1.9rem,8vw,2.3rem);line-height:1.1}
+.box .arrow{font-family:system-ui,sans-serif;font-size:.55em;color:var(--coral);transition:transform .2s ease}
+.box:hover .arrow,.box:focus-visible .arrow{transform:translateX(4px)}
+.box-text{margin-top:.45rem;color:var(--ink-soft)}
+.box .aside{margin-top:auto;padding-top:.9rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
 
 footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px solid var(--rule);color:var(--ink-soft);font-size:.75rem;text-align:center}
 
@@ -70,14 +72,14 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
   main{padding:0 1.5rem}
   .hero{padding-top:2.5rem}
   .hero img{width:100%;margin-left:0}
+  .spots{grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .box-title{font-size:clamp(1.5rem,3.4vw,2.2rem)}
 }
 @media (min-width:860px){
   .slogan{grid-template-columns:1.35fr 1fr;align-items:center;gap:2.5rem;padding:3.5rem 0}
   .slogan .poster{margin:0}
   .where{padding:4.5rem 0 4rem}
   .where h2{margin-bottom:1.5rem}
-  .spot.events{padding-left:3rem}
-  .spot.gym{padding-left:6rem}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
@@ -105,7 +107,7 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
   <section class="slogan" aria-labelledby="slogan-title">
     <p class="poster"><span>Live Your</span> <span>Best Life</span> <span>On <span class="k">Kampus</span></span></p>
     <div>
-      <h2 id="slogan-title">Less scrolling, more going.</h2>
+      <h2 id="slogan-title">Less scrolling, <em>more going.</em></h2>
       <p>We kept missing games and losing sublease posts in group chats. So we put the good stuff in one place.</p>
     </div>
   </section>
@@ -113,18 +115,24 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
   <section class="where" aria-labelledby="where-title">
     <h2 id="where-title">Where to?</h2>
     <ul class="spots">
-      <li class="spot subleases">
-        <a href="subleases.html">Subleases <span class="arrow" aria-hidden="true">→</span></a>
-        <p>Heading abroad? Pass your room to a Zag. Need one? Grab it.</p>
+      <li class="spot">
+        <a class="box" href="subleases.html">
+          <span class="box-title">Subleases <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="box-text">Heading abroad? Pass your room to a Zag. Need one? Grab it.</span>
+        </a>
       </li>
-      <li class="spot events">
-        <p class="aside">Game days</p>
-        <a href="events.html">Events <span class="arrow" aria-hidden="true">→</span></a>
-        <p>Every Zags game, so you never miss tip-off.</p>
+      <li class="spot">
+        <a class="box" href="events.html">
+          <span class="box-title">Events <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="box-text">Every Zags game, so you never miss tip-off.</span>
+          <span class="aside">Game days</span>
+        </a>
       </li>
-      <li class="spot gym">
-        <a href="gym.html">Gym <span class="arrow" aria-hidden="true">→</span></a>
-        <p>See how packed the RFC is before you lace up.</p>
+      <li class="spot">
+        <a class="box" href="gym.html">
+          <span class="box-title">Gym <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="box-text">See how packed the RFC is before you lace up.</span>
+        </a>
       </li>
     </ul>
   </section>
