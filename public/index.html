@@ -8,7 +8,7 @@
 <title>Kampus · For students. By students.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Colors sampled from kampus-logo.png: background, navy ink, coral dot */
 :root{--bg:#dceaff;--ink:#142434;--ink-soft:#3d4f63;--coral:#fe6254;--rule:rgba(20,36,52,.16);
@@ -39,17 +39,16 @@ main{max-width:1080px;margin:0 auto;padding:0 1.25rem}
 
 /* Slogan section */
 .slogan{display:grid;gap:1.25rem;padding:2.5rem 0;border-top:1px solid var(--rule)}
-.slogan .poster{margin:0 0 1rem;max-width:none;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink);
+.slogan .poster{margin:0 0 1rem;max-width:none;text-align:center;font-family:var(--serif);font-style:normal;font-weight:400;color:var(--ink);
   font-size:clamp(2.8rem,13vw,5rem);line-height:1.02;letter-spacing:-.01em}
 .poster > span{display:block}
 .poster .k{color:var(--coral)}
 .slogan h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1.15;margin:0 0 .6rem}
-.slogan h2 em{font-weight:500;color:var(--coral)}
 .slogan p{margin:0;color:var(--ink-soft);max-width:28rem;font-size:1.05rem}
 
 /* Where to go: text-led links */
-.where{padding:2.5rem 0 3rem;border-top:1px solid var(--rule)}
-.where h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0 0 1.25rem}
+.where{padding:3.5rem 0 3rem;border-top:1px solid var(--rule)}
+.where h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,9vw,3.8rem);line-height:1.05;margin:0 0 1rem}
 .spots{list-style:none;margin:0;padding:0}
 .spot{padding:1.1rem 0;border-bottom:1px dashed var(--rule)}
 .spot:last-child{border-bottom:0}
@@ -61,7 +60,6 @@ main{max-width:1080px;margin:0 auto;padding:0 1.25rem}
 .spot a .arrow{font-family:system-ui,sans-serif;font-size:.5em;color:var(--coral);transition:transform .25s ease}
 .spot a:hover .arrow,.spot a:focus-visible .arrow{transform:translateX(4px)}
 .spot p{margin:.35rem 0 0;color:var(--ink-soft);max-width:30rem}
-.spot.events a{font-style:italic;font-weight:500}
 .spot .aside{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0 0 .2rem}
 
 footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px solid var(--rule);color:var(--ink-soft);font-size:.75rem;text-align:center}
@@ -76,8 +74,8 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
 @media (min-width:860px){
   .slogan{grid-template-columns:1.35fr 1fr;align-items:center;gap:2.5rem;padding:3.5rem 0}
   .slogan .poster{margin:0}
-  .where{display:grid;grid-template-columns:14rem 1fr;gap:2rem;padding:3.5rem 0 4rem}
-  .where h2{position:sticky;top:1.5rem;align-self:start}
+  .where{padding:4.5rem 0 4rem}
+  .where h2{margin-bottom:1.5rem}
   .spot.events{padding-left:3rem}
   .spot.gym{padding-left:6rem}
 }
@@ -107,7 +105,7 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
   <section class="slogan" aria-labelledby="slogan-title">
     <p class="poster"><span>Live Your</span> <span>Best Life</span> <span>On <span class="k">Kampus</span></span></p>
     <div>
-      <h2 id="slogan-title">Less scrolling, more <em>actually going.</em></h2>
+      <h2 id="slogan-title">Less scrolling, more going.</h2>
       <p>We kept missing games and losing sublease posts in group chats. So we put the good stuff in one place.</p>
     </div>
   </section>
@@ -132,6 +130,6 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
   </section>
 </main>
 
-<footer>Concept demo by Cordelia Prendergast · BMIS 235 · Not affiliated with Gonzaga University · Sample data.</footer>
+<footer>Not affiliated with Gonzaga University</footer>
 </body>
 </html>
