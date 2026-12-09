@@ -39,8 +39,10 @@ main{max-width:1080px;margin:0 auto;padding:0 1.25rem}
 
 /* Slogan section */
 .slogan{display:grid;gap:1.25rem;padding:2.5rem 0;border-top:1px solid var(--rule)}
-.slogan figure{margin:0}
-.slogan img{width:100%;clip-path:inset(0 .2% 0 .3%)}
+.slogan .poster{margin:0 0 1rem;max-width:none;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink);
+  font-size:clamp(2.8rem,13vw,5rem);line-height:1.02;letter-spacing:-.01em}
+.poster > span{display:block}
+.poster .k{color:var(--coral)}
 .slogan h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1.15;margin:0 0 .6rem}
 .slogan h2 em{font-weight:500;color:var(--coral)}
 .slogan p{margin:0;color:var(--ink-soft);max-width:28rem;font-size:1.05rem}
@@ -73,6 +75,7 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
 }
 @media (min-width:860px){
   .slogan{grid-template-columns:1.35fr 1fr;align-items:center;gap:2.5rem;padding:3.5rem 0}
+  .slogan .poster{margin:0}
   .where{display:grid;grid-template-columns:14rem 1fr;gap:2rem;padding:3.5rem 0 4rem}
   .where h2{position:sticky;top:1.5rem;align-self:start}
   .spot.events{padding-left:3rem}
@@ -102,10 +105,7 @@ footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px
   </section>
 
   <section class="slogan" aria-labelledby="slogan-title">
-    <figure>
-      <img src="/kampus-slogan.png" width="1942" height="1076" loading="lazy"
-        alt="The Kampus K mark next to the slogan Live Your Best Life On Kampus.">
-    </figure>
+    <p class="poster"><span>Live Your</span> <span>Best Life</span> <span>On <span class="k">Kampus</span></span></p>
     <div>
       <h2 id="slogan-title">Less scrolling, more <em>actually going.</em></h2>
       <p>We kept missing games and losing sublease posts in group chats. So we put the good stuff in one place.</p>
