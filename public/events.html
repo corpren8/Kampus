@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Cordelia Prendergast">
+<title>Events · Kampus</title>
+<style>
+:root{--bg:#0b1020;--panel:#141b33;--line:#243056;--text:#f1f4ff;--muted:#9aa6cc;--red:#c8264b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:1rem;color:inherit;text-decoration:none}
+.logo{display:inline-grid;place-items:center;width:2rem;height:2rem;background:var(--red);border-radius:8px;font-weight:800;color:#fff}
+.menu{display:flex;flex-wrap:wrap;gap:.4rem;margin-left:auto}
+.menu a{color:var(--muted);text-decoration:none;padding:.4rem .8rem;border-radius:999px}
+.menu a.on,.menu a:hover,.menu a:focus-visible{color:var(--text);background:var(--panel)}
+main{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+.kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:.3rem 0 1rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:36rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:1.5rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;color:inherit}
+.card h3{margin:.3rem 0}
+.card p{margin:.2rem 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;background:var(--line);padding:.15rem .5rem;border-radius:6px}
+.tag.home{background:var(--red);color:#fff}
+footer{max-width:900px;margin:2rem auto;padding:1rem 1.5rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media (max-width:600px){
+  header{padding:.8rem 1rem}
+  .menu{margin-left:0;width:100%}
+  .menu a{padding:.35rem .7rem}
+  main{padding:1.5rem 1rem}
+  .lead{font-size:1rem}
+  .cards{grid-template-columns:1fr}
+  footer{padding:1rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="Kampus home"><span class="logo">K</span><strong>KAMPUS</strong></a>
+  <nav class="menu" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="subleases.html">Subleases</a>
+    <a href="events.html" class="on" aria-current="page">Events</a>
+    <a href="gym.html">Gym</a>
+  </nav>
+</header>
+<main>
+  <p class="kicker">Campus and Zags games</p>
+  <h1>Events</h1>
+  <p class="lead">Upcoming Zags games. Times are Pacific. Confirm at gozags.com</p>
+  <div class="cards">
+    <article class="card"><span class="tag home">Home · Men's basketball</span><h3>Men's Basketball vs. Eastern Oregon</h3><p>Wed, Dec 2 · 7:00 PM · McCarthey Athletic Center</p></article>
+    <article class="card"><span class="tag home">Home · Women's basketball</span><h3>Women's Basketball vs. Yale</h3><p>Fri, Dec 4 · 6:00 PM · McCarthey Athletic Center</p></article>
+    <article class="card"><span class="tag">Away · Men's basketball</span><h3>Men's Basketball at UCLA</h3><p>Sat, Dec 5 · 8:30 PM · Los Angeles, CA</p></article>
+    <article class="card"><span class="tag">Away · Women's basketball</span><h3>Women's Basketball at Arizona State</h3><p>Sun, Dec 6 · 1:00 PM · Tempe, AZ</p></article>
+  </div>
+</main>
+<footer>Built by Cordelia Prendergast · BMIS 235 · Concept demo, not affiliated with or endorsed by Gonzaga University. Listings and crowd levels are sample data.</footer>
+</body>
+</html>
