@@ -6,8 +6,9 @@
 <meta name="author" content="Cordelia Prendergast">
 <title>Subleases · Kampus</title>
 <style>
-:root{--bg:#0b1020;--panel:#141b33;--line:#243056;--text:#f1f4ff;--muted:#9aa6cc;--red:#c8264b}
+:root{--bg:#0b1020;--panel:#141b33;--line:#243056;--text:#f1f4ff;--muted:#9aa6cc;--red:#c8264b;--blue:#8fa5f0}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:1rem;color:inherit;text-decoration:none}
@@ -19,9 +20,43 @@ main{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
 .kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin:0}
 h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:.3rem 0 1rem}
 .lead{color:var(--muted);font-size:1.1rem;max-width:36rem}
-.empty{margin-top:1.5rem;padding:2.5rem 1.5rem;background:var(--panel);border:1px dashed var(--line);border-radius:14px;text-align:center}
-.empty h2{margin:0 0 .4rem;font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-.empty p{margin:0 auto;max-width:28rem;color:var(--muted)}
+
+/* Post a room */
+.post{margin:1.25rem 0 2rem}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:.75rem 1.4rem;border-radius:999px}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,select:focus-visible,.contact a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.post p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* Filters */
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;padding-top:1.25rem;border-top:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:.3rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+select{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;min-width:12rem}
+.note{margin:.9rem 0 0;color:var(--muted);font-size:.85rem}
+
+/* Status and empty state */
+.status{margin-top:1.25rem;padding:2.5rem 1.5rem;background:var(--panel);border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+
+/* Listing cards */
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:1.25rem}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;min-width:0;overflow-wrap:anywhere}
+.rent{margin:0;font-size:1.5rem;font-weight:800;line-height:1.2}
+.rent small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.where{margin:.2rem 0 0;font-weight:600}
+.walk{margin:0;color:var(--muted);font-size:.95rem}
+.dates{margin:.8rem 0 0;padding:.5rem .7rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:.95rem}
+.dates span{display:block;color:var(--muted);font-size:.85rem}
+.facts{margin:.9rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;font-size:.9rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.text{margin:.8rem 0 0;font-size:.95rem}
+.text b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.text p{margin:.1rem 0 0;white-space:pre-line}
+.contact{margin-top:auto;padding-top:.9rem}
+.contact div{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line);font-size:.95rem}
+.contact b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.contact a{color:var(--text);font-weight:600;text-decoration-color:var(--blue);text-underline-offset:3px}
+
 footer{max-width:900px;margin:2rem auto;padding:1rem 1.5rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
 @media (max-width:600px){
   header{padding:.8rem 1rem}
@@ -29,8 +64,11 @@ footer{max-width:900px;margin:2rem auto;padding:1rem 1.5rem;color:var(--muted);f
   .menu a{padding:.35rem .7rem}
   main{padding:1.5rem 1rem}
   .lead{font-size:1rem}
-  .empty{padding:2rem 1rem}
-  .empty h2{font-size:1.2rem}
+  .btn{display:block;text-align:center}
+  .controls{flex-direction:column;align-items:stretch}
+  select{width:100%;min-width:0}
+  .cards{grid-template-columns:1fr}
+  .status{padding:2rem 1rem}
   footer{padding:1rem}
 }
 </style>
@@ -49,11 +87,273 @@ footer{max-width:900px;margin:2rem auto;padding:1rem 1.5rem;color:var(--muted);f
   <p class="kicker">Off-campus · Logan and nearby</p>
   <h1>Subleases</h1>
   <p class="lead">Rooms other Zags need to fill.</p>
-  <section class="empty" aria-labelledby="empty-title">
-    <h2 id="empty-title">No listings yet</h2>
-    <p>Real rooms from real Zags are coming soon.</p>
+
+  <div class="post">
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSchDBRxZ3OqNLOAnkqB_nrgTUUE1hoVfYch5P9RVvf1UGUe4g/viewform" target="_blank" rel="noopener">Post a room</a>
+    <p>Free for Zags. Listings appear after a quick review.</p>
+  </div>
+
+  <section aria-label="Listings">
+    <div class="controls" id="controls" hidden>
+      <label class="field">Neighborhood
+        <select id="hood"><option value="">All neighborhoods</option></select>
+      </label>
+      <label class="field">Sort
+        <select id="sort">
+          <option value="start">Soonest start</option>
+          <option value="rent">Lowest rent</option>
+        </select>
+      </label>
+    </div>
+    <p class="note">Kampus doesn't verify listings. Always check the lease and meet in person before paying anything.</p>
+    <p class="status" id="status" role="status">Loading listings...</p>
+    <div class="cards" id="list"></div>
   </section>
 </main>
 <footer>Not affiliated with or endorsed by Gonzaga University</footer>
+<script>
+(function () {
+  var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6r0awXAcqgO6JAWedbp817ksU9kgBN4fs_LAsbtNeFzNVCz9-pOc8t_Lx_cVmDooalRxveuywArXT/pub?gid=1172926882&single=true&output=csv';
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  // Everything in the sheet is typed by strangers: values only ever go in
+  // through textContent, never innerHTML.
+
+  // CSV parser (RFC 4180): quoted fields may hold commas, "" quotes and line breaks.
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', inQuotes = false, i = 0, c;
+    if (text.charCodeAt(0) === 0xFEFF) i = 1; // skip byte-order mark
+    for (; i < text.length; i++) {
+      c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += c;
+      } else if (c === '"') {
+        inQuotes = true;
+      } else if (c === ',') {
+        row.push(field); field = '';
+      } else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(field); rows.push(row); row = []; field = '';
+      } else field += c;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  // Columns are found by the start of their header text, not by position.
+  var COLUMNS = {
+    contact: 'how should interested people contact you',
+    hood: 'neighborhood',
+    walk: 'walking time to campus',
+    property: 'property type',
+    beds: 'total bedrooms and bathrooms',
+    listing: 'what are you listing',
+    furnished: 'is the room furnished',
+    bath: 'private or shared bathroom',
+    rent: 'monthly rent',
+    utilities: 'utilities',
+    deposit: 'deposit required',
+    start: 'start date',
+    end: 'end date',
+    flexible: 'is the date flexible',
+    roommates: 'how many roommates',
+    houseNotes: 'anything a subleaser should know',
+    prefs: 'any preferences',
+    describe: 'describe the place',
+    landlord: 'has your landlord approved'
+  };
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function mapColumns(headers) {
+    var map = {};
+    var h = headers.map(norm);
+    Object.keys(COLUMNS).forEach(function (key) {
+      for (var i = 0; i < h.length; i++) {
+        if (h[i].indexOf(COLUMNS[key]) === 0) { map[key] = i; break; }
+      }
+    });
+    return map;
+  }
+
+  // Dates: accepts 1/5/2027, 2027-01-05, or anything Date can read. Returns a local Date or null.
+  function parseDate(s) {
+    s = (s || '').trim();
+    if (!s) return null;
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(s);
+    if (m) {
+      var y = +m[3]; if (y < 100) y += 2000;
+      return valid(new Date(y, +m[1] - 1, +m[2]));
+    }
+    m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+    if (m) return valid(new Date(+m[1], +m[2] - 1, +m[3]));
+    var t = Date.parse(s);
+    return isNaN(t) ? null : valid(new Date(t));
+  }
+  function valid(d) { return isNaN(d.getTime()) ? null : d; }
+  function shortDate(d, withYear) {
+    return MONTHS[d.getMonth()] + ' ' + d.getDate() + (withYear ? ', ' + d.getFullYear() : '');
+  }
+  function dateRange(startRaw, endRaw, start, end) {
+    var showYear = start && end && start.getFullYear() !== end.getFullYear();
+    var a = start ? shortDate(start, showYear) : startRaw;
+    var b = end ? shortDate(end, showYear) : endRaw;
+    if (a && b) return a + ' to ' + b;
+    if (a) return 'From ' + a;
+    if (b) return 'Until ' + b;
+    return '';
+  }
+
+  // Rent: "650", "$650", "$1,050/mo" -> number for sorting; shown as "$650 per month".
+  function rentNumber(s) {
+    var m = /\d[\d,]*(\.\d+)?/.exec(s || '');
+    return m ? parseFloat(m[0].replace(/,/g, '')) : null;
+  }
+
+  var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function card(r) {
+    var c = el('article', 'card');
+
+    var rent = el('p', 'rent');
+    if (r.rentNum != null && /^\$?\s*\d[\d,]*(\.\d+)?\s*$/.test(r.rent)) {
+      rent.textContent = '$' + r.rentNum.toLocaleString('en-US');
+      rent.appendChild(document.createTextNode(' '));
+      rent.appendChild(el('small', null, 'per month'));
+    } else if (r.rent) {
+      rent.textContent = r.rent;
+      if (!/mo|month/i.test(r.rent)) {
+        rent.appendChild(document.createTextNode(' '));
+        rent.appendChild(el('small', null, 'per month'));
+      }
+    }
+    if (r.rent) c.appendChild(rent);
+    if (r.hood) c.appendChild(el('p', 'where', r.hood));
+    if (r.walk) c.appendChild(el('p', 'walk', r.walk + ' to campus'));
+
+    var range = dateRange(r.startRaw, r.endRaw, r.start, r.end);
+    if (range || r.flexible) {
+      var d = el('p', 'dates', range || null);
+      if (r.flexible) d.appendChild(el('span', null, 'Flexible dates: ' + r.flexible));
+      c.appendChild(d);
+    }
+
+    var facts = [
+      ['Listing', r.listing], ['Property', r.property], ['Beds / baths', r.beds],
+      ['Furnished', r.furnished], ['Bathroom', r.bath], ['Utilities', r.utilities],
+      ['Deposit', r.deposit], ['Roommates', r.roommates], ['Preferences', r.prefs]
+    ].filter(function (f) { return f[1]; });
+    if (facts.length) {
+      var dl = el('dl', 'facts');
+      facts.forEach(function (f) { dl.appendChild(el('dt', null, f[0])); dl.appendChild(el('dd', null, f[1])); });
+      c.appendChild(dl);
+    }
+
+    [['About the place', r.describe], ['Good to know', r.houseNotes], ['Landlord approved subletting', r.landlord]]
+      .forEach(function (t) {
+        if (!t[1]) return;
+        var box = el('div', 'text');
+        box.appendChild(el('b', null, t[0]));
+        box.appendChild(el('p', null, t[1]));
+        c.appendChild(box);
+      });
+
+    if (r.contact) {
+      var foot = el('div', 'contact');
+      var inner = el('div');
+      inner.appendChild(el('b', null, 'Contact'));
+      if (EMAIL.test(r.contact)) {
+        var a = el('a', null, r.contact);
+        a.href = 'mailto:' + r.contact;
+        inner.appendChild(a);
+      } else {
+        inner.appendChild(el('span', null, r.contact));
+      }
+      foot.appendChild(inner);
+      c.appendChild(foot);
+    }
+    return c;
+  }
+
+  var listings = [];
+  var statusEl = document.getElementById('status');
+  var listEl = document.getElementById('list');
+  var hoodSel = document.getElementById('hood');
+  var sortSel = document.getElementById('sort');
+
+  function showStatus(msg) {
+    statusEl.textContent = msg;
+    statusEl.hidden = !msg;
+  }
+
+  function render() {
+    var hood = hoodSel.value;
+    var shown = listings.filter(function (r) { return !hood || r.hood === hood; });
+    var far = 8.64e15;
+    shown.sort(sortSel.value === 'rent'
+      ? function (a, b) { return (a.rentNum == null ? Infinity : a.rentNum) - (b.rentNum == null ? Infinity : b.rentNum); }
+      : function (a, b) { return (a.start ? a.start.getTime() : far) - (b.start ? b.start.getTime() : far); });
+    listEl.textContent = '';
+    shown.forEach(function (r) { listEl.appendChild(card(r)); });
+    showStatus(shown.length ? '' : 'No listings yet. Real rooms from real Zags are coming soon.');
+  }
+
+  function load(text) {
+    var rows = parseCSV(text);
+    if (!rows.length) return [];
+    var col = mapColumns(rows[0]);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    return rows.slice(1).map(function (cells) {
+      var r = {};
+      Object.keys(COLUMNS).forEach(function (k) {
+        r[k] = col[k] == null ? '' : String(cells[col[k]] || '').trim();
+      });
+      return r;
+    }).filter(function (r) {
+      return Object.keys(COLUMNS).some(function (k) { return r[k]; }); // skip blank rows
+    }).map(function (r) {
+      r.startRaw = r.start; r.endRaw = r.end;
+      r.start = parseDate(r.startRaw); r.end = parseDate(r.endRaw);
+      r.rentNum = rentNumber(r.rent);
+      return r;
+    }).filter(function (r) {
+      return !(r.end && r.end < today); // hide listings that have already ended
+    });
+  }
+
+  sortSel.addEventListener('change', render);
+  hoodSel.addEventListener('change', render);
+
+  fetch(CSV_URL, { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    })
+    .then(function (text) {
+      listings = load(text);
+      var hoods = [];
+      listings.forEach(function (r) { if (r.hood && hoods.indexOf(r.hood) === -1) hoods.push(r.hood); });
+      hoods.sort(function (a, b) { return a.localeCompare(b); }).forEach(function (h) {
+        var o = el('option', null, h);
+        o.value = h;
+        hoodSel.appendChild(o);
+      });
+      document.getElementById('controls').hidden = listings.length === 0;
+      render();
+    })
+    .catch(function () {
+      listEl.textContent = '';
+      showStatus("Couldn't load listings right now. Try again soon.");
+    });
+})();
+</script>
 </body>
 </html>
