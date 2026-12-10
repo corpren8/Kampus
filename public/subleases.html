@@ -36,20 +36,20 @@ main{max-width:900px;margin:0 auto;padding:1.75rem 1.25rem 2.5rem}
 
 footer{max-width:1080px;margin:0 auto;padding:1rem 1.25rem 1.6rem;border-top:1px solid var(--rule);color:var(--ink-soft);font-size:.75rem;text-align:center}
 [hidden]{display:none!important}
-.lead{color:var(--ink-soft);font-size:1.1rem;max-width:36rem;margin:0}
+.lead{color:var(--ink-soft);font-size:1.1rem;margin:0}
+.lead .sep{margin:0 .15rem;color:var(--coral-text)}
 
 /* Post a room */
-.post{margin:1.25rem 0 2rem}
+.post{margin:1rem 0 2rem}
 .btn{display:inline-block;background:var(--coral);color:var(--ink);font-weight:700;text-decoration:none;padding:.75rem 1.4rem;border-radius:999px;transition:background .2s ease,color .2s ease}
 .btn:hover{background:var(--ink);color:#fff}
 .btn:focus-visible,select:focus-visible,.contact a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.post p{margin:.6rem 0 0;color:var(--ink-soft);font-size:.95rem}
 
 /* Filters */
 .controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;padding-top:1.25rem;border-top:1px solid var(--rule)}
 .field{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
 select{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);background:#fff;border:1px solid var(--ink-soft);border-radius:999px;padding:.45rem .9rem;min-width:12rem}
-.note{margin:.9rem 0 0;color:var(--ink-soft);font-size:.85rem}
+.note{margin:.9rem 0 0;color:#4f6074;font-size:.75rem;line-height:1.45}
 
 /* Status and empty state */
 .status{margin-top:1.25rem;padding:2.5rem 1.5rem;background:var(--card);border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--ink-soft)}
@@ -110,11 +110,10 @@ select{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:
   </div>
 </section>
 <main>
-  <p class="lead">Rooms other Zags need to fill.</p>
+  <p class="lead">Rooms other Zags need to fill. <span class="sep" aria-hidden="true">·</span> Free for Zags. Listings appear after a quick review.</p>
 
   <div class="post">
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSchDBRxZ3OqNLOAnkqB_nrgTUUE1hoVfYch5P9RVvf1UGUe4g/viewform" target="_blank" rel="noopener">Post a room</a>
-    <p>Free for Zags. Listings appear after a quick review.</p>
   </div>
 
   <section aria-label="Listings">
