@@ -139,5 +139,13 @@ window.KAMPUS_EVENTS = [
     category: "Campus",
     subtype: "Alumni",
     url: "https://www.gonzaga.edu/news-events/events/portland-trek-networking-reception-1-5-2027"
+  },
+  {
+    title: "Track and Field: Spokane Invite",
+    date: "2026-12-12",
+    location: "The Podium, Spokane, Wash.",
+    category: "Sports",
+    subtype: "Track and Field",
+    url: "https://gozags.com/sports/track-and-field/schedule"
   }
 ];
